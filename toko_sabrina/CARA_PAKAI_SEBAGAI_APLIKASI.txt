@@ -1,0 +1,102 @@
+=======================================================================
+DASHBOARD TOKO SABRINA — CARA PAKAI SEBAGAI "APLIKASI" DI KOMPUTER
+(tanpa hosting, tanpa VPS, tanpa perlu buka XAMPP Control Panel manual)
+=======================================================================
+
+APA YANG BERUBAH
+-----------------------------------------------------------------------
+Sebelumnya, untuk memakai aplikasi ini Anda harus:
+  1. Buka XAMPP Control Panel, nyalakan Apache secara manual
+  2. Buka browser, ketik alamat http://localhost/dashboard_toko_sabrina
+
+Sekarang, cukup:
+  1. Klik 2x ikon "Buka Toko Sabrina" (sudah disiapkan)
+  2. Aplikasi langsung terbuka di jendelanya sendiri, seperti aplikasi
+     biasa (tanpa address bar/tab browser)
+
+Server yang dipakai BUKAN Apache/XAMPP lagi, melainkan server bawaan
+PHP sendiri (`php -S`) yang dijalankan otomatis di latar belakang oleh
+peluncur ini -- jadi Anda TIDAK PERLU menyalakan XAMPP Control Panel
+sama sekali. Semua tetap berjalan 100% lokal di komputer Anda saja,
+tanpa internet, tanpa hosting, tanpa VPS.
+
+
+SYARAT
+-----------------------------------------------------------------------
+- PHP harus sudah terpasang di komputer (biasanya sudah ada kalau
+  sebelumnya memakai XAMPP). Lokasi umum: C:\xampp\php\php.exe
+- Python + pustaka (pandas, statsmodels, xgboost, scikit-learn) tetap
+  wajib terpasang seperti sebelumnya, untuk fitur Latih Ulang & Prediksi.
+- Folder aplikasi ini ditaruh di komputer yang sama (portable, boleh di
+  drive mana saja, TIDAK harus di dalam htdocs XAMPP lagi).
+
+
+CARA PASANG (SEKALI SAJA)
+-----------------------------------------------------------------------
+1. Taruh folder "dashboard_toko_sabrina" ini di lokasi permanen,
+   misalnya:  C:\ToKoSabrina\dashboard_toko_sabrina\
+
+2. Klik kanan file "Buka_Toko_Sabrina.vbs" -> "Send to" -> "Desktop
+   (create shortcut)". Ini akan membuat ikon pintasan di Desktop.
+
+3. (Opsional, biar tampilan ikonnya bagus) Klik kanan ikon pintasan
+   yang baru dibuat di Desktop -> Properties -> tombol "Change Icon..."
+   -> pilih file:
+       ...\dashboard_toko_sabrina\assets\icons\icon.ico
+   -> OK.
+
+4. Ganti nama ikon pintasan itu jadi "Toko Sabrina" (klik kanan ->
+   Rename).
+
+5. Selesai! Mulai sekarang, klik 2x ikon itu setiap mau pakai aplikasi.
+
+
+KALAU MUNCUL PESAN "PHP TIDAK DITEMUKAN"
+-----------------------------------------------------------------------
+Buat file baru bernama "php_bin.txt" di dalam folder aplikasi ini
+(sejajar dengan file Jalankan_Toko_Sabrina.bat), isi SATU BARIS path
+lengkap ke php.exe Anda, misalnya:
+    C:\xampp\php\php.exe
+
+Cara mencari lokasi php.exe kalau tidak yakin: buka File Explorer,
+cari folder instalasi XAMPP Anda, di dalamnya ada folder "php" berisi
+file "php.exe".
+
+
+CARA MENUTUP APLIKASI SEPENUHNYA
+-----------------------------------------------------------------------
+Menutup jendela aplikasinya saja TIDAK mematikan server latar
+belakangnya (supaya kalau tidak sengaja tertutup, data tidak hilang
+dan bisa dibuka lagi cepat). Untuk mematikan total:
+  - Jalankan file "Tutup_Aplikasi.bat" yang disediakan, ATAU
+  - Buka Task Manager -> cari proses "php.exe" -> End Task.
+
+Ini aman dilakukan kapan saja; tidak akan merusak data (data
+tersimpan di file database.db, bukan di memori server).
+
+
+PASANG DI HP ANDROID (SEBAGAI "LAYAR" TAMBAHAN, BUKAN APLIKASI MANDIRI)
+-----------------------------------------------------------------------
+Catatan: HP Android TIDAK bisa menjalankan Python (xgboost, dsb) secara
+mandiri, jadi versi ini masih perlu KOMPUTER yang menyala dan
+menjalankan aplikasi (lewat launcher di atas). HP hanya berfungsi
+sebagai "layar tambahan" yang mengakses aplikasi itu lewat WiFi:
+
+1. Pastikan komputer & HP terhubung ke WiFi yang SAMA.
+2. Di komputer, jalankan aplikasi seperti biasa lewat launcher.
+3. Cari alamat IP komputer: buka Command Prompt, ketik "ipconfig",
+   catat angka di baris "IPv4 Address" (contoh: 192.168.1.5).
+4. Di HP, buka Chrome, ketik alamat:
+       http://192.168.1.5:8000/login.php
+   (ganti dengan IP komputer Anda).
+5. Ketuk menu titik tiga di Chrome -> "Tambahkan ke Layar Utama" /
+   "Install app" -- ikon aplikasi akan muncul di HP seperti aplikasi
+   biasa, tapi tetap butuh komputer menyala & terhubung WiFi setiap
+   dipakai.
+
+Kalau nanti Anda butuh versi Android yang BENAR-BENAR mandiri (tanpa
+perlu komputer menyala), itu perlu pengembangan tambahan yang lebih
+besar (menulis ulang logika prediksi dari Python ke JavaScript) --
+tinggal minta kapan saja kalau sudah siap lanjut ke tahap itu.
+
+=======================================================================
